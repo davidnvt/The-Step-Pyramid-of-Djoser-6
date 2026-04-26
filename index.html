@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Lexicon Archaeia • Ancient Civilizations Vocabulary • Mastery Suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(145deg, #f5f2e6 0%, #e8e0d3 100%);
+            color: #2c2b28;
+            scroll-behavior: smooth;
+            padding-bottom: 80px;
+        }
+
+        .master-header {
+            position: sticky;
+            top: 0;
+            background: rgba(46, 34, 21, 0.94);
+            backdrop-filter: blur(12px);
+            color: #ffecb3;
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 1000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border-bottom: 1px solid #d4af6c;
+        }
+        .master-header h3 i { color: #e7bc6e; margin-right: 10px; }
+        .master-header a {
+            color: #ffdd99;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            background: #6e4f2e;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .master-header a:hover {
+            background: #d9a13b;
+            color: #2c1e0f;
+            transform: scale(0.97);
+        }
+
+        .icon-tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 30px 20px 20px;
+        }
+        .tab-icon {
+            background: #fff9ef;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+            border: 1px solid #decb9e;
+        }
+        .tab-icon i { font-size: 1.5rem; color: #b97f44; }
+        .tab-icon.active {
+            background: #9c6e3e;
+            color: white;
+            border-color: #ffdeae;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .tab-icon.active i { color: #ffefc0; }
+        .tab-icon:hover { transform: translateY(-3px); background: #ebdfcd; }
+
+        .exercise-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px 25px 50px;
+        }
+
+        .section-pane { display: none; animation: fadeSlide 0.3s ease; }
+        .section-pane.active-pane { display: block; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .quiz-grid { display: flex; flex-direction: column; gap: 28px; }
+        .mcq-card {
+            background: white;
+            border-radius: 32px;
+            padding: 20px 26px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-left: 10px solid #cb8b3e;
+        }
+        .question-text { font-size: 1.25rem; font-weight: 600; margin-bottom: 18px; }
+        .options { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 18px; }
+        .opt-btn {
+            background: #f1f5f9;
+            padding: 10px 20px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #cbdde9;
+        }
+        .opt-btn.selected { background: #9c6e3e; color: white; border-color: #9c6e3e; }
+        .feedback-area {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 12px 20px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .correct-feedback { border-left: 6px solid #2b9348; background: #e6f4ea; }
+        .wrong-feedback { border-left: 6px solid #e76f51; background: #ffe8e3; }
+
+        .cloze-item {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .cloze-sentence { font-size: 1.1rem; line-height: 1.4; margin-bottom: 15px; }
+        .cloze-options { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .sticky-wordbank {
+            position: sticky;
+            top: 95px;
+            background: #fcf5e6;
+            border-radius: 48px;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            z-index: 90;
+            border: 2px solid #e2bc7c;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+        .drag-word {
+            background: #7c5a38;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: grab;
+            display: inline-block;
+            transition: 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            user-select: none;
+        }
+        .drag-word:active { cursor: grabbing; }
+        .drag-word.dragging { opacity: 0.4; }
+        .drag-word.disabled-word { display: none; }
+
+        .match-row, .completion-sentence {
+            background: white;
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+        .def-text, .sentence-text { flex: 2; font-weight: 500; }
+        .drop-zone {
+            background: #f0f4f9;
+            border: 2px dashed #bb8f63;
+            border-radius: 40px;
+            padding: 8px 20px;
+            min-width: 170px;
+            text-align: center;
+            transition: 0.1s;
+            font-weight: 500;
+        }
+        .drop-zone.correct-dropped { background: #c7e9d0; border: 2px solid #2b9348; color: #1f5436; }
+        .score-badge {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #5a3a1f;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .explain-mini { font-size: 0.8rem; color: #4a3b2c; margin-top: 8px; }
+        hr { margin: 10px 0; }
+        i.fa, i.far { margin-right: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="master-header">
+    <h3><i class="fas fa-landmark"></i> ANCIENT WONDERS • LEXICON MASTERY</h3>
+    <a href="#" target="_blank"><i class="fas fa-scroll"></i> Archaeology Edge</a>
+</div>
+
+<div class="icon-tab-bar" id="tabBar">
+    <div class="tab-icon" data-tab="mcqDef"><i class="fas fa-gavel"></i> MCQ Def</div>
+    <div class="tab-icon" data-tab="mcqCloze"><i class="fas fa-pen-fancy"></i> MCQ Fill</div>
+    <div class="tab-icon" data-tab="matching"><i class="fas fa-puzzle-piece"></i> Matching</div>
+    <div class="tab-icon" data-tab="comp1"><i class="fas fa-box-open"></i> Comp 1</div>
+    <div class="tab-icon" data-tab="comp2"><i class="fas fa-box-open"></i> Comp 2</div>
+    <div class="tab-icon" data-tab="comp3"><i class="fas fa-box-open"></i> Comp 3</div>
+    <div class="tab-icon" data-tab="comp4"><i class="fas fa-box-open"></i> Comp 4</div>
+</div>
+
+<div class="exercise-container" id="mainContainer"></div>
+<div style="height: 80px;"></div>
+
+<script>
+    // =============== VOCABULARY MASTER DATA (Ancient + Archaeology) ===============
+    const vocabData = {
+        "Pyramid": { vi: "kim tự tháp", ipa: "/ˈpɪr.ə.mɪd/", synonyms: "monument, tomb, stone structure" },
+        "Monument": { vi: "tượng đài, công trình kỷ niệm", ipa: "/ˈmɒn.jə.mənt/", synonyms: "memorial, statue, landmark" },
+        "Ancient": { vi: "cổ đại, xưa cũ", ipa: "/ˈeɪn.ʃənt/", synonyms: "old, prehistoric, antique" },
+        "Enormous": { vi: "to lớn, khổng lồ", ipa: "/ɪˈnɔː.məs/", synonyms: "huge, gigantic, massive" },
+        "Tribute": { vi: "cống phẩm, sự tôn kính", ipa: "/ˈtrɪb.juːt/", synonyms: "honor, praise, offering" },
+        "Evolution": { vi: "sự tiến hóa, phát triển", ipa: "/ˌiː.vəˈluː.ʃən/", synonyms: "development, growth, progression" },
+        "Dynasty": { vi: "triều đại", ipa: "/ˈdɪn.ə.sti/", synonyms: "empire, regime, lineage" },
+        "Prior to": { vi: "trước khi", ipa: "/ˈpraɪər tuː/", synonyms: "before, preceding, earlier than" },
+        "Reign": { vi: "triều đại, trị vì", ipa: "/reɪn/", synonyms: "rule, govern, dominate" },
+        "Tomb": { vi: "lăng mộ, ngôi mộ", ipa: "/tuːm/", synonyms: "grave, crypt, sepulcher" },
+        "Rectangular": { vi: "hình chữ nhật", ipa: "/rekˈtæŋ.ɡjə.lər/", synonyms: "oblong, four-sided" },
+        "Deceased": { vi: "người đã khuất", ipa: "/dɪˈsiːst/", synonyms: "dead, departed, late" },
+        "Bury": { vi: "chôn cất", ipa: "/ˈber.i/", synonyms: "inter, entomb, lay to rest" },
+        "Official": { vi: "quan chức, công chức", ipa: "/əˈfɪʃ.əl/", synonyms: "officer, administrator, authority" },
+        "Conceived of": { vi: "hình thành ý tưởng", ipa: "/kənˈsiːvd ʌv/", synonyms: "imagined, devised, formulated" },
+        "Examine": { vi: "kiểm tra, xem xét", ipa: "/ɪɡˈzæm.ɪn/", synonyms: "inspect, analyze, study" },
+        "Investigate": { vi: "điều tra, khảo sát", ipa: "/ɪnˈves.tɪ.ɡeɪt/", synonyms: "probe, research, explore" },
+        "Incorporate": { vi: "kết hợp, sáp nhập", ipa: "/ɪnˈkɔː.pə.reɪt/", synonyms: "integrate, combine, include" },
+        "Complex": { vi: "khu phức hợp", ipa: "/ˈkɒm.pleks/", synonyms: "compound, establishment, facility" },
+        "Carve": { vi: "chạm khắc", ipa: "/kɑːv/", synonyms: "engrave, sculpt, etch" },
+        "Burial": { vi: "sự chôn cất, an táng", ipa: "/ˈber.i.əl/", synonyms: "interment, sepulture, entombment" },
+        "Chamber": { vi: "phòng (trong lăng mộ)", ipa: "/ˈtʃeɪm.bər/", synonyms: "room, compartment, hall" },
+        "Maze": { vi: "mê cung", ipa: "/meɪz/", synonyms: "labyrinth, puzzle, tangle" },
+        "Tunnel": { vi: "đường hầm", ipa: "/ˈtʌn.əl/", synonyms: "underground passage, shaft" },
+        "Robber": { vi: "kẻ cướp", ipa: "/ˈrɒb.ər/", synonyms: "thief, burglar, bandit" },
+        "Mysterious": { vi: "bí ẩn, huyền bí", ipa: "/mɪˈstɪə.ri.əs/", synonyms: "enigmatic, cryptic, puzzling" },
+        "Vessel": { vi: "bình, chum (gốm)", ipa: "/ˈves.əl/", synonyms: "container, jar, pot" },
+        "Inscribe": { vi: "khắc, viết lên", ipa: "/ɪnˈskraɪb/", synonyms: "engrave, etch, carve" },
+        "Represent": { vi: "tượng trưng, miêu tả", ipa: "/ˌrep.rɪˈzent/", synonyms: "symbolize, depict, stand for" },
+        "Excavate": { vi: "khai quật", ipa: "/ˈek.skə.veɪt/", synonyms: "dig up, unearth, uncover" },
+        "Predecessor": { vi: "người tiền nhiệm", ipa: "/ˈpriː.dɪˌses.ər/", synonyms: "forebear, ancestor, forerunner" },
+        "Precaution": { vi: "sự phòng ngừa", ipa: "/prɪˈkɔː.ʃən/", synonyms: "safeguard, preventive measure" },
+        "Intricate": { vi: "phức tạp, tỉ mỉ", ipa: "/ˈɪn.trɪ.kət/", synonyms: "complex, elaborate, detailed" },
+        "Overlook": { vi: "phớt lờ, bỏ qua", ipa: "/ˌəʊ.vəˈlʊk/", synonyms: "ignore, disregard, neglect" },
+        "Astonish": { vi: "làm kinh ngạc", ipa: "/əˈstɒn.ɪʃ/", synonyms: "amaze, shock, stun" },
+        "Exaggeration": { vi: "sự phóng đại", ipa: "/ɪɡˌzædʒ.əˈreɪ.ʃən/", synonyms: "overstatement, hyperbole, magnification" },
+        "Milestone": { vi: "cột mốc quan trọng", ipa: "/ˈmaɪl.stəʊn/", synonyms: "landmark, turning point, achievement" }
+    };
+
+    // ---------- SOUND ENGINE (lively) ----------
+    async function playLivelySound(correct) {
+        try {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            const audioCtx = new AudioContextClass();
+            if (audioCtx.state === 'suspended') await audioCtx.resume();
+            const now = audioCtx.currentTime;
+            const gainNode = audioCtx.createGain();
+            gainNode.connect(audioCtx.destination);
+            gainNode.gain.setValueAtTime(0.25, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+            if (correct) {
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const osc3 = audioCtx.createOscillator();
+                osc1.connect(gainNode); osc2.connect(gainNode); osc3.connect(gainNode);
+                osc1.type = 'sine'; osc2.type = 'sine'; osc3.type = 'triangle';
+                osc1.frequency.value = 523.25; osc2.frequency.value = 659.25; osc3.frequency.value = 783.99;
+                osc1.start(); osc2.start(); osc3.start();
+                osc1.stop(now + 0.35); osc2.stop(now + 0.4); osc3.stop(now + 0.45);
+                const osc4 = audioCtx.createOscillator();
+                osc4.connect(gainNode); osc4.type = 'sine'; osc4.frequency.value = 1046.50;
+                osc4.start(); osc4.stop(now + 0.5);
+            } else {
+                const osc = audioCtx.createOscillator();
+                osc.connect(gainNode); osc.type = 'sawtooth'; osc.frequency.value = 220;
+                osc.start(); osc.stop(now + 0.3);
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+            }
+            setTimeout(() => audioCtx.close(), 700);
+        } catch(e) { console.log("Audio not available"); }
+    }
+    function playSound(correct) { playLivelySound(correct); }
+
+    // ========= 1. MCQ DEFINITIONS (15 words) ==========
+    const defQuestions = [
+        { word: "Pyramid", correct: "A massive stone structure with square base and triangular sides, built as a tomb or monument.", distractor: ["temple", "obelisk", "fortress"] },
+        { word: "Monument", correct: "A structure erected to commemorate a person or event.", distractor: ["palace", "market", "dwelling"] },
+        { word: "Ancient", correct: "Belonging to the very distant past, no longer in existence.", distractor: ["modern", "future", "contemporary"] },
+        { word: "Enormous", correct: "Extremely large in size or extent.", distractor: ["tiny", "limited", "narrow"] },
+        { word: "Tribute", correct: "An act or payment showing gratitude or respect.", distractor: ["insult", "forgetfulness", "neglect"] },
+        { word: "Dynasty", correct: "A line of hereditary rulers from the same family.", distractor: ["republic", "anarchy", "democracy"] },
+        { word: "Reign", correct: "The period of rule of a monarch or leader.", distractor: ["submission", "exile", "rebellion"] },
+        { word: "Tomb", correct: "A large underground chamber or vault used for burying the dead.", distractor: ["palace", "temple", "altar"] },
+        { word: "Bury", correct: "To place a dead body in a grave or tomb.", distractor: ["exhume", "cremate", "abandon"] },
+        { word: "Complex", correct: "A group of similar buildings or facilities on the same site.", distractor: ["single hut", "plain area", "wilderness"] },
+        { word: "Mysterious", correct: "Difficult or impossible to understand or explain.", distractor: ["obvious", "clear", "transparent"] },
+        { word: "Excavate", correct: "To dig out and remove earth carefully to uncover artifacts.", distractor: ["cover", "bury", "ignore"] },
+        { word: "Intricate", correct: "Very detailed and complicated; having many interconnected parts.", distractor: ["simple", "plain", "rough"] },
+        { word: "Milestone", correct: "An important event or stage in development.", distractor: ["small mistake", "regular day", "minor detail"] },
+        { word: "Astonish", correct: "To surprise or amaze someone greatly.", distractor: ["bore", "disappoint", "calm"] }
+    ];
+
+    function buildMCQDefinitions() {
+        let html = `<div class="quiz-grid"><div class="score-badge"><i class="fas fa-star"></i> ⚱️ Definition Mastery</div>`;
+        defQuestions.forEach((q, idx) => {
+            let opts = [q.correct, ...q.distractor.slice(0,3)].sort(() => Math.random() - 0.5);
+            html += `<div class="mcq-card" data-qid="${idx}" data-word="${q.word}" data-correct="${q.correct}">
+                        <div class="question-text">🏛️ What is the meaning of <strong style="color:#9c6e3e;">“${q.word}”</strong> ?</div>
+                        <div class="options" id="opts-${idx}">${opts.map(opt => `<div class="opt-btn" data-opt="${opt}">${opt}</div>`).join('')}</div>
+                        <div class="feedback-area" id="fb-${idx}" style="display:none;"></div>
+                    </div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+    function attachMCQEvents() {
+        document.querySelectorAll('.mcq-card').forEach(card => {
+            const idx = card.dataset.qid;
+            const correctAns = card.dataset.correct;
+            const wordKey = card.dataset.word;
+            const btns = card.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const isCorrect = btn.dataset.opt === correctAns;
+                    playSound(isCorrect);
+                    const fbDiv = document.getElementById(`fb-${idx}`);
+                    const info = vocabData[wordKey] || { vi: "", ipa: "", synonyms: "" };
+                    fbDiv.style.display = "block";
+                    if (isCorrect) {
+                        fbDiv.className = "feedback-area correct-feedback";
+                        fbDiv.innerHTML = `✅ Correct! <br> 📖 ${correctAns}<br>🇻🇳 ${info.vi} &nbsp;🔊 ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    } else {
+                        fbDiv.className = "feedback-area wrong-feedback";
+                        fbDiv.innerHTML = `❌ Oops! Right answer: "${correctAns}"<br>🇻🇳 ${info.vi} &nbsp;🔊 ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // ========= 2. MCQ CLOZE (10 sentences) ==========
+    const clozeSentences = [
+        { text: "The Great __________ of Giza is the oldest of the Seven Wonders.", options: ["Pyramid", "Monument", "Tomb", "Complex"], correct: "Pyramid" },
+        { text: "Archaeologists decided to __________ the ancient burial site near the Nile.", options: ["Excavate", "Bury", "Overlook", "Carve"], correct: "Excavate" },
+        { text: "The pharaoh's __________ contained golden treasures and intricate wall carvings.", options: ["Tomb", "Maze", "Tunnel", "Palace"], correct: "Tomb" },
+        { text: "To protect the artifacts, experts took every __________ against humidity.", options: ["Precaution", "Exaggeration", "Tribute", "Evolution"], correct: "Precaution" },
+        { text: "The __________ design of the jewelry showed amazing craftsmanship.", options: ["Intricate", "Rectangular", "Ancient", "Enormous"], correct: "Intricate" },
+        { text: "Workers used chisels to __________ hieroglyphs into the stone walls.", options: ["Inscribe", "Bury", "Overlook", "Harness"], correct: "Inscribe" },
+        { text: "The discovery was a major __________ in understanding Egyptian rituals.", options: ["Milestone", "Tunnel", "Robber", "Vessel"], correct: "Milestone" },
+        { text: "The new temple complex was designed to __________ both religious and administrative functions.", options: ["Incorporate", "Neglect", "Examine", "Astonish"], correct: "Incorporate" },
+        { text: "__________ the construction of the pyramid, workers prepared the foundation carefully.", options: ["Prior to", "During", "Despite", "Because of"], correct: "Prior to" },
+        { text: "The __________ of tools over centuries reflects technological progress.", options: ["Evolution", "Exaggeration", "Burial", "Dynasty"], correct: "Evolution" }
+    ];
+
+    function buildMCQCloze() {
+        let html = `<div><div class="score-badge"><i class="fas fa-highlighter"></i> 📜 Context Cloze Challenge</div>`;
+        clozeSentences.forEach((item, idx) => {
+            let optsShuffled = [...item.options].sort(() => Math.random() - 0.5);
+            html += `<div class="cloze-item" data-correct="${item.correct}" data-idx="${idx}">
+                        <div class="cloze-sentence">${idx+1}. ${item.text.replace("__________", "___________")}</div>
+                        <div class="cloze-options" id="clozeOpts-${idx}">${optsShuffled.map(opt => `<div class="opt-btn" data-choice="${opt}">${opt}</div>`).join('')}</div>
+                        <div class="feedback-area" id="clozeFb-${idx}" style="display:none;"></div>
+                    </div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+    function attachClozeEvents() {
+        document.querySelectorAll('.cloze-item').forEach(item => {
+            const correctWord = item.dataset.correct;
+            const idx = item.dataset.idx;
+            const btns = item.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const chosen = btn.dataset.choice;
+                    const isCor = chosen === correctWord;
+                    playSound(isCor);
+                    const fb = document.getElementById(`clozeFb-${idx}`);
+                    fb.style.display = "block";
+                    const info = vocabData[correctWord] || { vi: "", ipa: "", synonyms: "" };
+                    if (isCor) {
+                        fb.className = "feedback-area correct-feedback";
+                        fb.innerHTML = `✅ Correct! "${correctWord}" fits perfectly.<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    } else {
+                        fb.className = "feedback-area wrong-feedback";
+                        fb.innerHTML = `❌ Right answer is "${correctWord}".<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // ========= 3. MATCHING (10 pairs) ==========
+    const rawMatchingPairs = [
+        { word: "Pyramid", def: "A monumental tomb with triangular sides, built for pharaohs." },
+        { word: "Excavate", def: "To dig carefully to uncover archaeological remains." },
+        { word: "Sarcophagus", def: "Stone coffin, often inscribed." },
+        { word: "Inscribe", def: "To carve or write onto a hard surface." },
+        { word: "Complex", def: "A group of buildings or facilities united by a common purpose." },
+        { word: "Predecessor", def: "A person who held a position before the current holder." },
+        { word: "Burial", def: "The ritual act of placing a dead body into a grave." },
+        { word: "Chamber", def: "An enclosed space or room inside a tomb or structure." },
+        { word: "Mysterious", def: "Something that is puzzling or not easily explained." },
+        { word: "Milestone", def: "A significant event or turning point in history." }
+    ];
+    function shuffleArray(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    function buildMatching() {
+        const randomizedPairs = shuffleArray([...rawMatchingPairs]);
+        const wordBankWords = randomizedPairs.map(p => p.word);
+        const shuffledWordBank = shuffleArray([...wordBankWords]);
+        let wordBankHtml = `<div class="sticky-wordbank" id="matchingWordBank">${shuffledWordBank.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let defsHtml = `<div><div class="score-badge"><i class="fas fa-handshake"></i> Drag & Match: definitions</div>`;
+        randomizedPairs.forEach((pair, idx) => {
+            defsHtml += `<div class="match-row" data-defword="${pair.word}" data-matched="false">
+                            <div class="def-text"><i class="far fa-file-alt"></i> ${pair.def}</div>
+                            <div class="drop-zone" data-expected="${pair.word}">⬅️ Drop word here</div>
+                         </div>`;
+        });
+        defsHtml += `</div>`;
+        return { wordBankHtml, defsHtml };
+    }
+    function initDragDropMatching() {
+        const draggables = document.querySelectorAll('#matchingWordBank .drag-word');
+        const dropZones = document.querySelectorAll('.match-row .drop-zone');
+        function dragStart(e) { e.dataTransfer.setData("text/plain", e.target.dataset.word); e.target.classList.add('dragging'); }
+        function dragEnd(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.addEventListener('dragstart', dragStart); d.addEventListener('dragend', dragEnd); });
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => e.preventDefault());
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const draggedWord = e.dataTransfer.getData("text/plain");
+                const expected = zone.dataset.expected;
+                const parentRow = zone.closest('.match-row');
+                if (parentRow.dataset.matched === "true") { playSound(false); return; }
+                if (draggedWord === expected) {
+                    playSound(true);
+                    zone.innerHTML = `<i class="fas fa-check-circle"></i> ${draggedWord} ✔️`;
+                    zone.classList.add('correct-dropped');
+                    parentRow.dataset.matched = "true";
+                    const sourceWord = document.querySelector(`#matchingWordBank .drag-word[data-word="${draggedWord}"]`);
+                    if (sourceWord) sourceWord.style.display = 'none';
+                    const info = vocabData[draggedWord] || { vi: "", ipa: "", synonyms: "" };
+                    const feedbackDiv = document.createElement('div');
+                    feedbackDiv.className = "explain-mini";
+                    feedbackDiv.innerHTML = `✨ ${info.vi} | ${info.ipa} | ${info.synonyms}`;
+                    parentRow.appendChild(feedbackDiv);
+                } else {
+                    playSound(false);
+                    zone.style.backgroundColor = "#ffe0db";
+                    setTimeout(() => zone.style.backgroundColor = "", 500);
+                }
+            });
+        });
+    }
+
+    // ========= 4. COMPLETION SETS (4 sets x 10) ==========
+    const completionSetsRaw = [
+        { // Set1: archaeology basics
+            words: ["Pyramid", "Monument", "Ancient", "Enormous", "Tribute", "Dynasty", "Reign", "Tomb", "Rectangular", "Deceased"],
+            sentences: [
+                "The pharaoh's __________ stood as a testament to his divine power and wealth.",
+                "A massive __________ was erected to honor the fallen soldiers.",
+                "Hieroglyphs tell stories of an __________ civilization along the Nile.",
+                "The colossal statue was __________ in size, visible from miles away.",
+                "Foreign nations offered __________ to the Egyptian king each year.",
+                "The 18th __________ included famous rulers like Tutankhamun.",
+                "During the __________ of Ramses II, many temples were built.",
+                "The burial __________ contained sarcophagi and funerary treasures.",
+                "The base of the structure was perfectly __________, aligned with the stars.",
+                "Priests performed rituals for the __________ pharaoh to ensure his afterlife."
+            ]
+        },
+        { // Set2: discovery & investigation
+            words: ["Bury", "Official", "Conceived of", "Examine", "Investigate", "Incorporate", "Complex", "Carve", "Burial", "Chamber"],
+            sentences: [
+                "The ancients would __________ their dead with grave goods for the journey ahead.",
+                "A high-ranking __________ supervised the construction project.",
+                "Architects __________ a revolutionary water drainage system for the pyramid.",
+                "Scientists __________ the mummy using CT scanning technology.",
+                "Forensic experts __________ the cause of the tomb robber's death.",
+                "The new museum will __________ VR technology to showcase artifacts.",
+                "The temple __________ includes sanctuaries, workshops, and storage rooms.",
+                "Artisans used copper tools to __________ graceful figures on limestone.",
+                "The __________ ceremony lasted several weeks with elaborate rites.",
+                "Inside the hidden __________, they discovered wall paintings."
+            ]
+        },
+        { // Set3: architectural & threats
+            words: ["Maze", "Tunnel", "Robber", "Mysterious", "Vessel", "Inscribe", "Represent", "Excavate", "Predecessor", "Precaution"],
+            sentences: [
+                "The underground passage turned into a confusing __________, designed to confuse intruders.",
+                "A secret __________ led from the pyramid to the riverbank.",
+                "A tomb __________ had stolen jewelry and broken sacred seals.",
+                "The disappearance of the artifact remains __________ to this day.",
+                "Ancient potters crafted a ceremonial __________ painted with gold leaf.",
+                "The king's name was __________ on every stone block of the monument.",
+                "The winged scarab came to __________ rebirth and protection.",
+                "The team plans to __________ the area near the western wall next season.",
+                "This pharaoh's __________ left unfinished chambers, later completed by his son.",
+                "As a __________, workers wore masks to avoid dust inhalation."
+            ]
+        },
+        { // Set4: refinement & achievements
+            words: ["Intricate", "Overlook", "Astonish", "Exaggeration", "Milestone", "Evolution", "Precaution", "Carve", "Excavate", "Mysterious"],
+            sentences: [
+                "The __________ carvings on the sarcophagus required exceptional skill.",
+                "Visitors often __________ the small hieroglyphs near the floor.",
+                "The preservation of the tomb continues to __________ modern archaeologists.",
+                "Reports of a 'curse' were likely an __________ to scare away thieves.",
+                "The unearthing of the royal library was a true __________ in archaeology.",
+                "The __________ of tomb architecture shows increasing sophistication over centuries.",
+                "Every __________ was taken to preserve the fragile painted plaster.",
+                "Artisans would __________ amulets from bone and precious stones.",
+                "The crew will __________ the southern courtyard next summer.",
+                "A __________ energy filled the burial chamber after the sealed door opened."
+            ]
+        }
+    ];
+
+    function buildCompletion(setIndex) {
+        const rawSet = completionSetsRaw[setIndex];
+        const pairs = rawSet.sentences.map((sentence, i) => ({ sentence, correctWord: rawSet.words[i] }));
+        const shuffledPairs = shuffleArray([...pairs]);
+        const shuffledWordBank = shuffleArray([...rawSet.words]);
+        let wordBankHtml = `<div class="sticky-wordbank" id="compBank-${setIndex}">${shuffledWordBank.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let sentencesHtml = `<div><div class="score-badge"><i class="fas fa-drag-drop"></i> Completion ${setIndex+1} — drop precise term</div>`;
+        shuffledPairs.forEach((pair, idx) => {
+            sentencesHtml += `<div class="completion-sentence" data-senidx="${idx}" data-correctword="${pair.correctWord}" data-completed="false">
+                                <div class="sentence-text">${idx+1}. ${pair.sentence.replace(/__________/g, "____________")}</div>
+                                <div class="drop-zone" data-expected="${pair.correctWord}" data-slotidx="${idx}">⬅️ Drag correct word</div>
+                             </div>`;
+        });
+        sentencesHtml += `</div>`;
+        return { wordBankHtml, sentencesHtml };
+    }
+    function initCompletionDrag(setIndex) {
+        const bankDiv = document.getElementById(`compBank-${setIndex}`);
+        if(!bankDiv) return;
+        const draggables = bankDiv.querySelectorAll('.drag-word');
+        const sentences = document.querySelectorAll(`#completionArea-${setIndex} .completion-sentence`);
+        function dragStartGlobal(e) { e.dataTransfer.setData("text/plain", e.target.dataset.word); e.target.classList.add('dragging'); }
+        function dragEndGlobal(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.setAttribute('draggable', 'true'); d.addEventListener('dragstart', dragStartGlobal); d.addEventListener('dragend', dragEndGlobal); });
+        sentences.forEach(sentence => {
+            const dropZone = sentence.querySelector('.drop-zone');
+            const expectedWord = dropZone.dataset.expected;
+            dropZone.addEventListener('dragover', (e) => e.preventDefault());
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if (sentence.dataset.completed === "true") { playSound(false); return; }
+                const draggedWord = e.dataTransfer.getData("text/plain");
+                const sourceElem = bankDiv.querySelector(`.drag-word[data-word="${draggedWord}"]`);
+                if (!sourceElem || sourceElem.style.display === 'none') { playSound(false); return; }
+                if (draggedWord === expectedWord) {
+                    playSound(true);
+                    dropZone.innerHTML = `<i class="fas fa-check-circle"></i> ${draggedWord}`;
+                    dropZone.classList.add('correct-dropped');
+                    sentence.dataset.completed = "true";
+                    sourceElem.style.display = 'none';
+                    const info = vocabData[draggedWord] || { vi: "", ipa: "", synonyms: "" };
+                    let explanationDiv = sentence.querySelector('.explain-comp');
+                    if(!explanationDiv) { explanationDiv = document.createElement('div'); explanationDiv.className = "explain-mini explain-comp"; sentence.appendChild(explanationDiv); }
+                    explanationDiv.innerHTML = `📘 ${info.vi} | ${info.ipa} | ${info.synonyms}`;
+                } else {
+                    playSound(false);
+                    dropZone.style.backgroundColor = "#ffddcc";
+                    setTimeout(() => dropZone.style.backgroundColor = "", 400);
+                }
+            });
+        });
+    }
+
+    // ============= RENDER ENGINE =============
+    const container = document.getElementById('mainContainer');
+    let currentTab = "mcqDef";
+    function renderAll() {
+        container.innerHTML = `
+            <div id="mcqDefPane" class="section-pane">${buildMCQDefinitions()}</div>
+            <div id="mcqClozePane" class="section-pane">${buildMCQCloze()}</div>
+            <div id="matchingPane" class="section-pane">${buildMatching().wordBankHtml + buildMatching().defsHtml}</div>
+            <div id="comp1Pane" class="section-pane"><div id="completionArea-0">${buildCompletion(0).wordBankHtml + buildCompletion(0).sentencesHtml}</div></div>
+            <div id="comp2Pane" class="section-pane"><div id="completionArea-1">${buildCompletion(1).wordBankHtml + buildCompletion(1).sentencesHtml}</div></div>
+            <div id="comp3Pane" class="section-pane"><div id="completionArea-2">${buildCompletion(2).wordBankHtml + buildCompletion(2).sentencesHtml}</div></div>
+            <div id="comp4Pane" class="section-pane"><div id="completionArea-3">${buildCompletion(3).wordBankHtml + buildCompletion(3).sentencesHtml}</div></div>
+        `;
+        attachMCQEvents();
+        attachClozeEvents();
+        initDragDropMatching();
+        for(let i=0;i<4;i++) initCompletionDrag(i);
+        showPane(currentTab);
+    }
+    function showPane(tabId) {
+        document.querySelectorAll('.section-pane').forEach(pane => pane.classList.remove('active-pane'));
+        const target = document.getElementById(`${tabId}Pane`);
+        if(target) target.classList.add('active-pane');
+        document.querySelectorAll('.tab-icon').forEach(icon => {
+            if(icon.dataset.tab === tabId) icon.classList.add('active');
+            else icon.classList.remove('active');
+        });
+        currentTab = tabId;
+    }
+    document.querySelectorAll('.tab-icon').forEach(icon => {
+        icon.addEventListener('click', () => { showPane(icon.dataset.tab); });
+    });
+    renderAll();
+</script>
+</body>
+</html>
